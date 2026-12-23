@@ -7,6 +7,7 @@ Petite matrice LED RGB 8×8 autonome, sur carte HW-426 (clone de Colorduino, ATm
 | Dossier | Rôle |
 |---|---|
 | `docs/` | Fiche technique et schéma du Colorduino v1.3, document `ME039.pdf` |
+| `stl/` | Modèles 3D du boîtier, en local seulement : ils seront publiés sur MakerWorld, Printables ou Thingiverse |
 | `src/test_matrice/` | Croquis de test : couleurs, balayage des pixels, orientation |
 | `src/motifs_8x8/` | Défilement des motifs (`motifs.h` est généré) |
 | `src/outils/` | `motifs.txt` (dessins) et `generer.py`, qui produit `motifs.h` |

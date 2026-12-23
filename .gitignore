@@ -5,3 +5,7 @@ __pycache__/
 *.hex
 *.elf
 *.o
+
+# STL publiés sur MakerWorld, Printables ou Thingiverse, pas dans ce dépôt
+/stl/*
+!/stl/.gitkeep
