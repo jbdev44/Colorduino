@@ -12,7 +12,10 @@ const BITS_PAR_LIGNE = 192;   // 8 pixels x 3 couleurs x 8 bits
 export class Carte {
   /** Images successives, sans doublon : { ms, pixels }, avec pixels = 64 triplets [r, g, b]. */
   images = [];
+  /** Correction du DM163 par couleur, { r, g, b } de 0 à 63. */
+  correction = null;
   #registre = [];
+  #bitsCorrection = [];
   #verrou = [];
   #lignes = Array(8).fill(null);
   #derniere = '';
@@ -38,12 +41,22 @@ export class Carte {
         this.#registre.push(v & SDA ? 1 : 0);
         if (this.#registre.length > 2 * BITS_PAR_LIGNE) this.#registre = this.#registre.slice(-BITS_PAR_LIGNE);
       }
+      if (monte(SCL) && !(etatC & SLB)) this.#lireCorrection(v & SDA ? 1 : 0);
       if (monte(0x08)) this.#allumerLigne(6);
       if (monte(0x10)) this.#allumerLigne(7);
     });
     portB.addListener((v, avant) => {
       for (let l = 0; l < 6; l++) if (v & (1 << l) && !(avant & (1 << l))) this.#allumerLigne(l);
     });
+  }
+
+  /** 6 bits par couleur, envoyés en bleu, vert, rouge et répétés pour chaque colonne. */
+  #lireCorrection(bit) {
+    this.#bitsCorrection.push(bit);
+    if (this.#bitsCorrection.length < 18) return;
+    const [b, g, r] = [0, 6, 12].map((i) => parseInt(this.#bitsCorrection.slice(i, i + 6).join(''), 2));
+    this.correction = { r, g, b };
+    this.#bitsCorrection = [];
   }
 
   #allumerLigne(ligne) {

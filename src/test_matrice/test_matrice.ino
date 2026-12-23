@@ -8,6 +8,8 @@ const unsigned long DUREE_PIXEL = 80;
 // Blanc plein à moitié : à fond, il pourrait dépasser 1 A, la limite du convertisseur.
 const uint8_t NIVEAU_BLANC = LUMINOSITE / 2;
 
+uint8_t rougeDuBlanc(uint8_t niveau) { return (uint16_t)niveau * ROUGE_DU_BLANC / 255; }
+
 void vider() {
   for (uint8_t y = 0; y < 8; y++)
     for (uint8_t x = 0; x < 8; x++) Colorduino.SetPixel(x, y, 0, 0, 0);
@@ -19,9 +21,7 @@ void remplir(uint8_t r, uint8_t g, uint8_t b) {
 }
 
 void setup() {
-  Colorduino.Init();
-  unsigned char blancs[3] = {36, 63, 63}; // rouge, vert, bleu (0 à 63)
-  Colorduino.SetWhiteBal(blancs);
+  demarrerAffichage();
 }
 
 void loop() {
@@ -29,13 +29,13 @@ void loop() {
   remplir(LUMINOSITE, 0, 0);
   remplir(0, LUMINOSITE, 0);
   remplir(0, 0, LUMINOSITE);
-  remplir(NIVEAU_BLANC, NIVEAU_BLANC, NIVEAU_BLANC);
+  remplir(rougeDuBlanc(NIVEAU_BLANC), NIVEAU_BLANC, NIVEAU_BLANC);
   remplir(0, 0, 0);
 
   // 2. Un pixel parcourt la matrice, de gauche à droite puis de haut en bas
   for (uint8_t i = 0; i < 64; i++) {
     vider();
-    placerPixel(i % 8, i / 8, LUMINOSITE, LUMINOSITE, LUMINOSITE);
+    placerPixel(i % 8, i / 8, rougeDuBlanc(LUMINOSITE), LUMINOSITE, LUMINOSITE);
     Colorduino.FlipPage();
     delay(DUREE_PIXEL);
   }

@@ -10,5 +10,6 @@ Firmware et documents d'une matrice LED 8×8 autonome sur HW-426 (clone de Color
 - Version finale (2026-12-23) : seuls 8 motifs choisis par jb sont affichés (liste `ordre` de `motifs_8x8.ino`). Les 16 autres dessins restent dans `motifs.txt` et `motifs.h` pour pouvoir être réactivés : ne pas les supprimer.
 - PlatformIO (2026-12-23) : projet dans `src`, un environnement par croquis, nommé comme son dossier. `outils/choisir_croquis.py` change `PROJECT_SRC_DIR` selon l'environnement, pour garder les dossiers attendus par l'IDE Arduino et les tests. Nouveau croquis = nouvelle section `[env:<dossier>]`.
 - Luminosité et orientation (2026-12-23) : communes aux croquis, dans `src/libraries/Affichage`. Tout dessin passe par `placerPixel`, jamais par `Colorduino.SetPixel`. Affichage tourné de 180° et luminosité 255 à la demande de jb après essai sur la carte. Pas de blanc plein à 255 : environ 1,2 A calculés, pour un convertisseur MT3608 donné pour 1 A.
+- Couleurs (2026-12-23) : les trois corrections du DM163 sont à 63, la balance des blancs se fait dans la palette de `generer.py` (blanc neutre = 146 de rouge, `ROUGE_DU_BLANC`), pour ne pas assombrir les couleurs chaudes.
 - `src/libraries/Colorduino` est une bibliothèque tierce (GPL v3) : ne pas la modifier.
 - Branche `main` seule. Trigramme proposé : `CLD`.

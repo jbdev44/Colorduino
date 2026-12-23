@@ -81,9 +81,7 @@ void initialiserHasard() {
 }
 
 void setup() {
-  Colorduino.Init();
-  unsigned char blancs[3] = {36, 63, 63};
-  Colorduino.SetWhiteBal(blancs);
+  demarrerAffichage();
   initialiserHasard();
 }
 

@@ -51,9 +51,9 @@ Courant des LED, calculé d'après les fiches techniques (résistances de 1 kΩ 
 
 | `LUMINOSITE` | Moyenne des 8 motifs | Motif le plus gourmand |
 |---|---|---|
-| 96 | 0,14 A | 0,27 A |
-| 160 | 0,24 A | 0,45 A |
-| 255 (réglage actuel) | 0,38 A | 0,72 A |
+| 96 | 0,18 A | 0,31 A |
+| 160 | 0,31 A | 0,51 A |
+| 255 (réglage actuel) | 0,49 A | 0,81 A |
 
 Un écran entièrement blanc à 255 demanderait environ 1,2 A : `test_matrice` l'affiche à moitié.
 

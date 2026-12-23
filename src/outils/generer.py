@@ -1,9 +1,11 @@
 """Génère motifs_8x8/motifs.h (et un JSON avec --json) depuis motifs.txt."""
 import json, pathlib, sys
 ICI = pathlib.Path(__file__).resolve().parent
-PALETTE = {'.':(0,0,0),'R':(255,0,0),'O':(255,70,0),'Y':(255,170,0),'G':(0,220,30),
- 'C':(0,190,255),'B':(0,40,255),'V':(130,0,255),'P':(255,50,110),'W':(255,255,255),
- 'N':(90,30,0),'g':(70,70,80),'S':(255,120,50)}
+# Valeurs pour les trois couleurs du pilote au maximum : le blanc neutre contient 146 de rouge.
+# Chaque couleur vive a au moins une composante à 255, pour être aussi lumineuse que possible.
+PALETTE = {'.':(0,0,0),'R':(255,0,0),'O':(255,122,0),'Y':(219,255,0),'G':(0,255,35),
+ 'C':(0,255,255),'B':(0,40,255),'V':(170,0,255),'P':(255,87,192),'W':(146,255,255),
+ 'N':(75,44,0),'g':(60,105,120),'S':(255,210,87)}
 INDEX = {c:i for i,c in enumerate(PALETTE)}
 motifs = []
 for ligne in (ICI/'motifs.txt').read_text(encoding='utf-8').splitlines():
