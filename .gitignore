@@ -2,6 +2,7 @@
 .pio/
 build/
 __pycache__/
+node_modules/
 *.hex
 *.elf
 *.o
