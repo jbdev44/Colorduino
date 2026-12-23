@@ -5,7 +5,7 @@ import { before, describe, it } from 'node:test';
 import { Carte } from './carte.js';
 import { compiler } from './compiler.js';
 
-const LUMINOSITE = 96;
+const LUMINOSITE = 255;
 const RAPIDE = { 'DUREE_IMAGE = 400': 'DUREE_IMAGE = 40', 'PALIERS_FONDU = 16': 'PALIERS_FONDU = 4' };
 const SECONDES_PAR_MOTIF_RAPIDE = 0.6;
 
@@ -14,8 +14,9 @@ function lireMotifs() {
   const source = readFileSync(join(import.meta.dirname, '..', 'motifs_8x8', 'motifs.h'), 'utf-8');
   const palette = [...source.matchAll(/\{(\d+), (\d+), (\d+)\}, \/\/ .$/gm)]
     .map((m) => m.slice(1, 4).map((v) => Math.floor((Number(v) * LUMINOSITE) / 255)));
+  // Affichage tourné de 180° : le dernier pixel du dessin arrive en premier.
   const images = [...source.matchAll(/\{(0x[^}]+)\}/g)].map((m) =>
-    m[1].split(',').map(Number).flatMap((o) => [...palette[o >> 4], ...palette[o & 15]]).join());
+    m[1].split(',').map(Number).flatMap((o) => [palette[o >> 4], palette[o & 15]]).reverse().join());
   return [...source.matchAll(/\{(\d+), (\d+), [A-Z]+\}, \/\/ (\S+)/g)].map(([, debut, nombre, nom]) => ({
     nom,
     images: images.slice(Number(debut), Number(debut) + Number(nombre)),

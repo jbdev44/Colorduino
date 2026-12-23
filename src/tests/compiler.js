@@ -25,6 +25,7 @@ export function compiler(croquis, remplacements = {}) {
   const bin = join(derniereVersion(join(ARDUINO, 'tools', 'avr-gcc')), 'bin');
   const coeur = join(avr, 'cores', 'arduino');
   const bibliotheque = join(SRC, 'libraries', 'Colorduino', 'src');
+  const affichage = join(SRC, 'libraries', 'Affichage', 'src');
   const sortie = mkdtempSync(join(tmpdir(), 'colorduino-'));
   try {
     let code = readFileSync(join(SRC, croquis, `${croquis}.ino`), 'utf-8');
@@ -38,7 +39,7 @@ export function compiler(croquis, remplacements = {}) {
     const options = [
       '-mmcu=atmega328p', '-DF_CPU=16000000L', '-DARDUINO=10819', '-DARDUINO_AVR_DUEMILANOVE', '-DARDUINO_ARCH_AVR',
       '-Os', '-w', '-ffunction-sections', '-fdata-sections', '-flto',
-      ...[coeur, join(avr, 'variants', 'standard'), bibliotheque, join(SRC, croquis)].map((d) => `-I${d}`),
+      ...[coeur, join(avr, 'variants', 'standard'), bibliotheque, affichage, join(SRC, croquis)].map((d) => `-I${d}`),
     ];
     const fichiers = readdirSync(coeur);
     const duCoeur = (extension) => fichiers.filter((f) => f.endsWith(extension)).map((f) => join(coeur, f));

@@ -1,10 +1,12 @@
 // Test de la carte HW-426 (clone de Colorduino).
 // Bibliothèque : https://github.com/lincomatic/Colorduino
 // Carte dans l'IDE : "Arduino Duemilanove or Diecimila", processeur ATmega328P.
-#include <Colorduino.h>
+#include <Affichage.h> // luminosité et orientation, communes à tous les croquis
 
-const uint8_t NIVEAU = 128;             // luminosité du test, 0 à 255
 const unsigned long DUREE_COULEUR = 5000; // laisse le temps de lire l'ampèremètre
+const unsigned long DUREE_PIXEL = 80;
+// Blanc plein à moitié : à fond, il pourrait dépasser 1 A, la limite du convertisseur.
+const uint8_t NIVEAU_BLANC = LUMINOSITE / 2;
 
 void vider() {
   for (uint8_t y = 0; y < 8; y++)
@@ -24,18 +26,18 @@ void setup() {
 
 void loop() {
   // 1. Couleurs pleines : rouge, vert, bleu, blanc, puis éteint
-  remplir(NIVEAU, 0, 0);
-  remplir(0, NIVEAU, 0);
-  remplir(0, 0, NIVEAU);
-  remplir(NIVEAU, NIVEAU, NIVEAU);
+  remplir(LUMINOSITE, 0, 0);
+  remplir(0, LUMINOSITE, 0);
+  remplir(0, 0, LUMINOSITE);
+  remplir(NIVEAU_BLANC, NIVEAU_BLANC, NIVEAU_BLANC);
   remplir(0, 0, 0);
 
   // 2. Un pixel parcourt la matrice, de gauche à droite puis de haut en bas
   for (uint8_t i = 0; i < 64; i++) {
     vider();
-    Colorduino.SetPixel(i % 8, i / 8, NIVEAU, NIVEAU, NIVEAU);
+    placerPixel(i % 8, i / 8, LUMINOSITE, LUMINOSITE, LUMINOSITE);
     Colorduino.FlipPage();
-    delay(80);
+    delay(DUREE_PIXEL);
   }
 
   // 3. Un F vert, à lire à l'endroit, avec un point rouge en haut à gauche
@@ -43,8 +45,8 @@ void loop() {
   vider();
   for (uint8_t y = 0; y < 8; y++)
     for (uint8_t x = 0; x < 8; x++)
-      if (F[y] & (0x80 >> x)) Colorduino.SetPixel(x, y, 0, NIVEAU, 0);
-  Colorduino.SetPixel(0, 0, NIVEAU, 0, 0);
+      if (F[y] & (0x80 >> x)) placerPixel(x, y, 0, LUMINOSITE, 0);
+  placerPixel(0, 0, LUMINOSITE, 0, 0);
   Colorduino.FlipPage();
   delay(DUREE_COULEUR);
 }
