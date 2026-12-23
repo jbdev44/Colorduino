@@ -10,16 +10,34 @@ Petite matrice LED RGB 8×8 autonome, sur carte HW-426 (clone de Colorduino, ATm
 | `stl/` | Modèles 3D du boîtier, en local seulement : ils seront publiés sur MakerWorld, Printables ou Thingiverse |
 | `src/test_matrice/` | Croquis de test : couleurs, balayage des pixels, orientation |
 | `src/motifs_8x8/` | Programme principal : défilement des motifs en ordre aléatoire, avec fondus (`motifs.h` est généré) |
-| `src/outils/` | `motifs.txt` (dessins) et `generer.py`, qui produit `motifs.h` |
+| `src/platformio.ini` | Projet PlatformIO : un environnement par croquis |
+| `src/outils/` | `motifs.txt` (dessins), `generer.py`, qui produit `motifs.h`, et `choisir_croquis.py`, utilisé par PlatformIO |
 | `src/tests/` | Tests des croquis sur une carte simulée |
 | `src/matrixLed/` | Ancien essai (Pac-Man, fantôme, Mario), gardé comme référence |
 | `src/libraries/Colorduino/` | Bibliothèque [lincomatic/Colorduino](https://github.com/lincomatic/Colorduino) (GPL v3) |
 
 ## Utilisation
 
+### Avec PlatformIO
+
+Ouvrir le dossier `src` (et non la racine du dépôt) dans VS Code avec l'extension PlatformIO, ou lancer depuis `src` :
+
+| Commande | Effet |
+|---|---|
+| `pio run` | Compile le programme principal, `motifs_8x8` |
+| `pio run -e test_matrice` | Compile le croquis de test |
+| `pio run -e test_matrice -t upload` | Téléverse le croquis de test |
+| `pio run -t upload` | Téléverse le programme principal |
+
+Le port de l'adaptateur USB-série est détecté automatiquement ; sinon, renseigner `upload_port` dans `platformio.ini`.
+
+### Avec l'IDE Arduino
+
 1. Dans l'IDE Arduino, choisir `src` comme emplacement du carnet de croquis pour utiliser la bibliothèque fournie, ou copier `src/libraries/Colorduino` dans son dossier `libraries`.
 2. Carte : « Arduino Duemilanove or Diecimila », processeur ATmega328P.
 3. Téléverser `test_matrice`, puis `motifs_8x8`.
+
+### Modifier et tester
 
 Pour modifier les dessins : éditer `src/outils/motifs.txt`, puis lancer `python src/outils/generer.py`.
 
