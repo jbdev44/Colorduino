@@ -9,6 +9,8 @@ const LUMINOSITE = 255;
 const RAPIDE = { 'DUREE_IMAGE = 400': 'DUREE_IMAGE = 40', 'PALIERS_FONDU = 16': 'PALIERS_FONDU = 4' };
 const SECONDES_PAR_MOTIF_RAPIDE = 0.6;
 
+const CHOISIS = ['envahisseur', 'fantome', 'glouton', 'champignon', 'blocs', 'manette', 'fire', 'rocket'];
+
 /** Motifs attendus, lus dans motifs.h : { nom, images }, chaque image étant ses 192 composantes jointes. */
 function lireMotifs() {
   const source = readFileSync(join(import.meta.dirname, '..', 'motifs_8x8', 'motifs.h'), 'utf-8');
@@ -17,7 +19,7 @@ function lireMotifs() {
   // Affichage tourné de 180° : le dernier pixel du dessin arrive en premier.
   const images = [...source.matchAll(/\{(0x[^}]+)\}/g)].map((m) =>
     m[1].split(',').map(Number).flatMap((o) => [palette[o >> 4], palette[o & 15]]).reverse().join());
-  return [...source.matchAll(/\{(\d+), (\d+), [A-Z]+\}, \/\/ (\S+)/g)].map(([, debut, nombre, nom]) => ({
+  return [...source.matchAll(/\{(\d+), (\d+)\}, \/\/ ([a-z_]+)$/gm)].map(([, debut, nombre, nom]) => ({
     nom,
     images: images.slice(Number(debut), Number(debut) + Number(nombre)),
   }));
@@ -39,7 +41,7 @@ function motifsAffiches(carte, motifs) {
 }
 
 describe('motifs_8x8', () => {
-  const motifs = lireMotifs();
+  const motifs = lireMotifs().filter((m) => CHOISIS.includes(m.nom));
   let affiches, apresRedemarrage;
 
   before(() => {
@@ -52,12 +54,12 @@ describe('motifs_8x8', () => {
     apresRedemarrage = motifsAffiches(redemarree, motifs);
   });
 
-  it('affiche chaque motif une seule fois par tour', () => {
+  it('affiche une seule fois par tour les 8 motifs choisis', () => {
     // GIVEN
-    const attendus = motifs.map((m) => m.nom).sort();
+    const attendus = [...CHOISIS].sort();
 
     // WHEN
-    const premierTour = affiches.slice(0, motifs.length).sort();
+    const premierTour = affiches.slice(0, CHOISIS.length).sort();
 
     // THEN
     assert.deepEqual(premierTour, attendus);

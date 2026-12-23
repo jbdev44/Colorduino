@@ -25,10 +25,10 @@ for m in motifs:
         o = [INDEX[img[k]]<<4 | INDEX[img[k+1]] for k in range(0,64,2)]
         h.append(f"  {{{','.join(f'0x{v:02X}' for v in o)}}}, // {m['id']} {i+1}")
     table.append((debut,len(m['images']),m)); debut += len(m['images'])
-h += ['};','','enum Serie : uint8_t { GEEK = 1, EMOJI = 2, GITMOJI = 4 };',
-      'struct Motif { uint8_t premiereImage; uint8_t nbImages; uint8_t serie; };','','const Motif MOTIFS[] PROGMEM = {']
-h += [f"  {{{d}, {n}, {m['serie'].upper()}}}, // {m['id']}" for d,n,m in table]
-h += ['};','const uint8_t NB_MOTIFS = sizeof(MOTIFS) / sizeof(MOTIFS[0]);','']
+h += ['};','','struct Motif { uint8_t premiereImage; uint8_t nbImages; };','','const Motif MOTIFS[] PROGMEM = {']
+h += [f"  {{{d}, {n}}}, // {m['id']}" for d,n,m in table]
+h += ['};','','// Noms à utiliser dans la liste des motifs affichés, dans l\'ordre de MOTIFS','enum NomMotif : uint8_t {']
+h += [f"  {m['id'].upper()}," for m in motifs] + ['};','']
 (ICI.parent/'motifs_8x8'/'motifs.h').write_text('\n'.join(h), encoding='utf-8')
 if '--json' in sys.argv:
     print(json.dumps(dict(palette=PALETTE, motifs=motifs), ensure_ascii=False, separators=(',',':')))

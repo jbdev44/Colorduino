@@ -63,33 +63,59 @@ const uint8_t IMAGES[][32] PROGMEM = {
   {0x03,0x00,0x00,0x30,0x22,0x99,0x22,0x99,0x29,0x92,0x29,0x92,0x99,0x22,0x99,0x22,0x0B,0x00,0x00,0xB0,0x0B,0x00,0x00,0xB0,0x0B,0x00,0x00,0xB0,0xBB,0x00,0x00,0xBB}, // construction 2
 };
 
-enum Serie : uint8_t { GEEK = 1, EMOJI = 2, GITMOJI = 4 };
-struct Motif { uint8_t premiereImage; uint8_t nbImages; uint8_t serie; };
+struct Motif { uint8_t premiereImage; uint8_t nbImages; };
 
 const Motif MOTIFS[] PROGMEM = {
-  {0, 2, GEEK}, // envahisseur
-  {2, 2, GEEK}, // fantome
-  {4, 2, GEEK}, // glouton
-  {6, 1, GEEK}, // champignon
-  {7, 2, GEEK}, // blocs
-  {9, 1, GEEK}, // disquette
-  {10, 1, GEEK}, // manette
-  {11, 2, GEEK}, // robot
-  {13, 2, EMOJI}, // sourire
-  {15, 2, EMOJI}, // clin_oeil
-  {17, 1, EMOJI}, // lunettes
-  {18, 2, EMOJI}, // amoureux
-  {20, 2, EMOJI}, // triste
-  {22, 2, EMOJI}, // coeur
-  {24, 2, EMOJI}, // crane
-  {26, 1, EMOJI}, // pouce
-  {27, 2, GITMOJI}, // sparkles
-  {29, 2, GITMOJI}, // bug
-  {31, 2, GITMOJI}, // fire
-  {33, 2, GITMOJI}, // rocket
-  {35, 2, GITMOJI}, // zap
-  {37, 1, GITMOJI}, // tests
-  {38, 1, GITMOJI}, // lock
-  {39, 2, GITMOJI}, // construction
+  {0, 2}, // envahisseur
+  {2, 2}, // fantome
+  {4, 2}, // glouton
+  {6, 1}, // champignon
+  {7, 2}, // blocs
+  {9, 1}, // disquette
+  {10, 1}, // manette
+  {11, 2}, // robot
+  {13, 2}, // sourire
+  {15, 2}, // clin_oeil
+  {17, 1}, // lunettes
+  {18, 2}, // amoureux
+  {20, 2}, // triste
+  {22, 2}, // coeur
+  {24, 2}, // crane
+  {26, 1}, // pouce
+  {27, 2}, // sparkles
+  {29, 2}, // bug
+  {31, 2}, // fire
+  {33, 2}, // rocket
+  {35, 2}, // zap
+  {37, 1}, // tests
+  {38, 1}, // lock
+  {39, 2}, // construction
 };
-const uint8_t NB_MOTIFS = sizeof(MOTIFS) / sizeof(MOTIFS[0]);
+
+// Noms à utiliser dans la liste des motifs affichés, dans l'ordre de MOTIFS
+enum NomMotif : uint8_t {
+  ENVAHISSEUR,
+  FANTOME,
+  GLOUTON,
+  CHAMPIGNON,
+  BLOCS,
+  DISQUETTE,
+  MANETTE,
+  ROBOT,
+  SOURIRE,
+  CLIN_OEIL,
+  LUNETTES,
+  AMOUREUX,
+  TRISTE,
+  COEUR,
+  CRANE,
+  POUCE,
+  SPARKLES,
+  BUG,
+  FIRE,
+  ROCKET,
+  ZAP,
+  TESTS,
+  LOCK,
+  CONSTRUCTION,
+};

@@ -4,16 +4,14 @@
 #include <avr/eeprom.h>
 #include "motifs.h"
 
-const uint8_t SERIES = GEEK | EMOJI | GITMOJI;  // séries affichées
 const unsigned int DUREE_IMAGE = 400;           // ms par image
 const uint8_t IMAGES_PAR_MOTIF = 10;            // soit 4 s par motif, hors fondus
 const uint8_t PALIERS_FONDU = 16;               // 1 = pas de fondu
 const uint8_t DUREE_PALIER = 20;                // ms, soit environ 0,3 s par fondu
 
-static_assert(SERIES & (GEEK | EMOJI | GITMOJI), "Choisir au moins une série");
-
-uint8_t ordre[NB_MOTIFS];  // indices des motifs affichés, mélangés à chaque tour
-uint8_t nbAffiches = 0;
+// Motifs affichés, mélangés à chaque tour. Pour en ajouter un, écrire son nom : ils sont à la fin de motifs.h.
+uint8_t ordre[] = {ENVAHISSEUR, FANTOME, GLOUTON, CHAMPIGNON, BLOCS, MANETTE, FIRE, ROCKET};
+const uint8_t NB_AFFICHES = sizeof(ordre);
 
 uint8_t echelle(uint8_t v, uint8_t niveau) { return (uint16_t)v * niveau / 255; }
 
@@ -68,9 +66,9 @@ void echanger(uint8_t a, uint8_t b) {
 
 // Mélange de Fisher-Yates, sans reprendre par le motif qui vient d'être affiché.
 void melanger() {
-  uint8_t dernier = ordre[nbAffiches - 1];
-  for (uint8_t i = nbAffiches - 1; i > 0; i--) echanger(i, random(i + 1));
-  if (ordre[0] == dernier) echanger(0, nbAffiches - 1);
+  uint8_t dernier = ordre[NB_AFFICHES - 1];
+  for (uint8_t i = NB_AFFICHES - 1; i > 0; i--) echanger(i, random(i + 1));
+  if (ordre[0] == dernier) echanger(0, NB_AFFICHES - 1);
 }
 
 // Aucune entrée n'est garantie « flottante » sur ce clone pour tirer une graine au hasard :
@@ -87,13 +85,11 @@ void setup() {
   unsigned char blancs[3] = {36, 63, 63};
   Colorduino.SetWhiteBal(blancs);
   initialiserHasard();
-  for (uint8_t m = 0; m < NB_MOTIFS; m++)
-    if (pgm_read_byte(&MOTIFS[m].serie) & SERIES) ordre[nbAffiches++] = m;
 }
 
 void loop() {
   melanger();
-  for (uint8_t i = 0; i < nbAffiches; i++) {
+  for (uint8_t i = 0; i < NB_AFFICHES; i++) {
     Motif motif;
     memcpy_P(&motif, &MOTIFS[ordre[i]], sizeof(motif));
     afficher(motif);

@@ -9,7 +9,7 @@ Petite matrice LED RGB 8×8 autonome, sur carte HW-426 (clone de Colorduino, ATm
 | `docs/` | Fiche technique et schéma du Colorduino v1.3, document `ME039.pdf` |
 | `stl/` | Modèles 3D du boîtier, en local seulement : ils seront publiés sur MakerWorld, Printables ou Thingiverse |
 | `src/test_matrice/` | Croquis de test : couleurs, balayage des pixels, orientation |
-| `src/motifs_8x8/` | Programme principal : défilement des motifs en ordre aléatoire, avec fondus (`motifs.h` est généré) |
+| `src/motifs_8x8/` | Programme principal : défilement de 8 motifs choisis, en ordre aléatoire, avec fondus (`motifs.h` est généré) |
 | `src/platformio.ini` | Projet PlatformIO : un environnement par croquis |
 | `src/outils/` | `motifs.txt` (dessins), `generer.py`, qui produit `motifs.h`, et `choisir_croquis.py`, utilisé par PlatformIO |
 | `src/tests/` | Tests des croquis sur une carte simulée |
@@ -40,18 +40,20 @@ Le port de l'adaptateur USB-série est détecté automatiquement ; sinon, rensei
 
 ### Modifier et tester
 
+Motifs affichés : liste `ordre` en tête de `motifs_8x8.ino`. Le dépôt contient 24 dessins ; pour en afficher un autre, ajouter son nom, pris à la fin de `motifs.h`.
+
 Pour modifier les dessins : éditer `src/outils/motifs.txt`, puis lancer `python src/outils/generer.py`.
 
 Réglages de luminosité et d'orientation, communs aux deux programmes : `src/libraries/Affichage/src/Affichage.h`.
-Réglages en tête de `motifs_8x8.ino` : séries affichées, durée des images et des fondus.
+Autres réglages en tête de `motifs_8x8.ino` : durée des images et des fondus.
 
 Courant des LED, calculé d'après les fiches techniques (résistances de 1 kΩ du schéma v1.3) et non mesuré :
 
-| `LUMINOSITE` | Moyenne des motifs | Motif le plus gourmand |
+| `LUMINOSITE` | Moyenne des 8 motifs | Motif le plus gourmand |
 |---|---|---|
-| 96 | 0,14 A | 0,30 A |
-| 160 | 0,23 A | 0,50 A |
-| 255 (réglage actuel) | 0,37 A | 0,80 A |
+| 96 | 0,14 A | 0,27 A |
+| 160 | 0,24 A | 0,45 A |
+| 255 (réglage actuel) | 0,38 A | 0,72 A |
 
 Un écran entièrement blanc à 255 demanderait environ 1,2 A : `test_matrice` l'affiche à moitié.
 
