@@ -1,0 +1,66 @@
+# serie | id | nom | sens ; puis 1 ou 2 images de 8 lignes de 8 caracteres
+@geek|envahisseur|Envahisseur|Borne d'arcade
+...GG... ..GGGG.. .GGGGGG. GG.GG.GG GGGGGGGG ..G..G.. .G.GG.G. G.G..G.G
+...GG... ..GGGG.. .GGGGGG. GG.GG.GG GGGGGGGG .G.GG.G. G......G .G....G.
+@geek|fantome|Fantôme|Labyrinthe rétro
+..CCCC.. .CCCCCC. CWWCCWWC CWBCCWBC CCCCCCCC CCCCCCCC CCCCCCCC CC.CC.CC
+..CCCC.. .CCCCCC. CWWCCWWC CBWCCBWC CCCCCCCC CCCCCCCC CCCCCCCC .CC..CC.
+@geek|glouton|Glouton|Mange les points
+..YYYY.. .YYYYYY. YYYYYY.. YYYY..W. YYYY.... YYYYYY.. .YYYYYY. ..YYYY..
+..YYYY.. .YYYYYY. YYYYYYYY YYYYYYYY YYYYYYYY YYYYYYYY .YYYYYY. ..YYYY..
+@geek|champignon|Champignon|Une vie de plus
+..RRRR.. .RWRRWR. RRRRRRRR RWWRRWWR RRRRRRRR .SSSSSS. .S.SS.S. ..SSSS..
+@geek|blocs|Blocs|Pièce qui tombe
+..VVV... ...V.... ........ ........ ........ C......B CYY.RRBB CYYRR..B
+........ ........ ..VVV... ...V.... ........ C......B CYY.RRBB CYYRR..B
+@geek|disquette|Disquette|Sauvegarder
+BBBBBBB. BWWWWgBB BWWWWgBB BBBBBBBB BWWWWWWB BWggggWB BWWWWWWB BBBBBBBB
+@geek|manette|Manette|Prêt à jouer
+........ .VVVVVV. VVWVVVRV VWWWVYVV VVWVVVGV VVVVVVVV VV....VV V......V
+@geek|robot|Robot|Antenne clignotante
+...R.... ...g.... .gggggg. .gCggCg. .gggggg. .gWWWWg. ..gggg.. .g.gg.g.
+........ ...g.... .gggggg. .gCggCg. .gggggg. .gW.W.g. ..gggg.. .g.gg.g.
+@emoji|sourire|Sourire|Cligne des yeux
+..YYYY.. .YYYYYY. YY.YY.YY YYYYYYYY Y.YYYY.Y YY....YY .YYYYYY. ..YYYY..
+..YYYY.. .YYYYYY. YYYYYYYY YYYYYYYY Y.YYYY.Y YY....YY .YYYYYY. ..YYYY..
+@emoji|clin_oeil|Clin d'œil|Complice
+..YYYY.. .YYYYYY. YY.YY.YY YYYYYYYY Y.YYYY.Y YY....YY .YYYYYY. ..YYYY..
+..YYYY.. .YYYYYY. YY.YYYYY YYYYY..Y Y.YYYY.Y YY....YY .YYYYYY. ..YYYY..
+@emoji|lunettes|Lunettes|Trop cool
+..YYYY.. .YYYYYY. BBBBBBBB YBBYYBBY YYYYYYYY Y.YYYY.Y .Y....Y. ..YYYY..
+@emoji|amoureux|Amoureux|Yeux qui brillent
+..YYYY.. .YYYYYY. YRRYYRRY YRRYYRRY Y.YYYY.Y YY....YY .YYYYYY. ..YYYY..
+..YYYY.. .YYYYYY. YPPYYPPY YPPYYPPY Y.YYYY.Y YY....YY .YYYYYY. ..YYYY..
+@emoji|triste|Triste|Une larme coule
+..YYYY.. .YYYYYY. YY.YY.YY YYYYYYCY YY....YY Y.YYYY.Y .YYYYYY. ..YYYY..
+..YYYY.. .YYYYYY. YY.YY.YY YYYYYYYY YY....CY Y.YYYY.Y .YYYYYY. ..YYYY..
+@emoji|coeur|Cœur|Il bat
+.RR..RR. RRRRRRRR RPRRRRRR RRRRRRRR RRRRRRRR .RRRRRR. ..RRRR.. ...RR...
+........ ..R..R.. .RRRRRR. .RRRRRR. ..RRRR.. ...RR... ........ ........
+@emoji|crane|Crâne|Mort de rire
+.WWWWWW. WWWWWWWW W..WW..W W..WW..W WWW..WWW .WWWWWW. .W.WW.W. .W.WW.W.
+.WWWWWW. WWWWWWWW WRRWWRRW WRRWWRRW WWW..WWW .WWWWWW. .W.WW.W. .W.WW.W.
+@emoji|pouce|Pouce levé|Validé
+...S.... ..SS.... ..SS.... .SSSSSS. BSSSSSS. BSSSSSS. BSSSSSS. B.SSSS..
+@gitmoji|sparkles|:sparkles:|Nouvelle fonctionnalité
+...Y.... ..YYY... .YYWYY.. ..YYY.O. ...Y.OOO .O....O. OOO..... .O......
+........ ...Y.... ..YWY... ...Y.... ......O. ........ .O...... ........
+@gitmoji|bug|:bug:|Correction de bug
+.....R.R ....GGGG .GG.G.GG GGGGGGGG GOGGOGGG GGGGGGG. .N.N.N.. ........
+.....R.R ....GGGG .GG.G.GG GGGGGGGG GOGGOGGG GGGGGGG. N.N.N... ........
+@gitmoji|fire|:fire:|Code ou fichiers supprimés
+...R.... ...RR... ..RRR.R. .RROR.RR RROOORRR RROYOORR RROYYORR .ROYYOR.
+....R... ..RR.... .RRR.R.. RRORR.R. RROOORRR RROYOORR RROYYORR .ROYYOR.
+@gitmoji|rocket|:rocket:|Déploiement
+...WW... ..WWWW.. ..WCCW.. ..WCCW.. ..WWWW.. .RWWWWR. RRWWWWRR ...OO...
+...WW... ..WWWW.. ..WCCW.. ..WCCW.. ..WWWW.. .RWWWWR. RRWWWWRR ..OYYO..
+@gitmoji|zap|:zap:|Performances
+....YYY. ...YYY.. ..YYY... .YYYYYY. ....YY.. ...YY... ..YY.... ..Y.....
+....WWW. ...WWW.. ..WWW... .WWWWWW. ....WW.. ...WW... ..WW.... ..W.....
+@gitmoji|tests|:white_check_mark:|Tests ajoutés ou corrigés
+GGGGGGGG GGGGGGWG GGGGGWWG GWGGWWGG GWWWWGGG GGWWGGGG GGGGGGGG GGGGGGGG
+@gitmoji|lock|:lock:|Sécurité
+..gggg.. .g....g. .g....g. YYYYYYYY YYYNNYYY YYYNNYYY YYYNNYYY YYYYYYYY
+@gitmoji|construction|:construction:|Travail en cours
+.R....R. OOWWOOWW OWWOOWWO WWOOWWOO .g....g. .g....g. .g....g. gg....gg
+.Y....Y. OOWWOOWW OWWOOWWO WWOOWWOO .g....g. .g....g. .g....g. gg....gg
