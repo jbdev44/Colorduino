@@ -61,3 +61,9 @@ Pour tester sans carte (Node.js et cartes AVR de l'IDE Arduino nécessaires) : `
 
 - `test_matrice` et `motifs_8x8` compilent pour ATmega328P et passent les tests sur carte simulée. `test_matrice` a été téléversé avec succès sur la carte, montée à 180° ; `motifs_8x8` reste à y essayer.
 - `matrixLed` ne compile pas en l'état : le croquis et ses images ne correspondent plus. `colorduino_images.h` est la version du dépôt `matrixDisplay`, `colorduino_images_v2.h` une version plus récente jamais commitée.
+
+## Licence
+
+Projet sous licence [GPL v3](LICENSE), celle de la bibliothèque [lincomatic/Colorduino](https://github.com/lincomatic/Colorduino) fournie dans `src/libraries/Colorduino`. Cela vaut aussi pour `src/matrixLed`, dont le README d'origine annonçait une licence MIT.
+
+Les PDF de `docs/` sont des documents de fabricants, non couverts par cette licence : ils restent la propriété de leurs auteurs.
