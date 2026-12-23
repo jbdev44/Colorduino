@@ -30,7 +30,7 @@ Ouvrir le dossier `src` (et non la racine du dépôt) dans VS Code avec l'extens
 | `pio run -e test_matrice -t upload` | Téléverse le croquis de test |
 | `pio run -t upload` | Téléverse le programme principal |
 
-Le port de l'adaptateur USB-série est détecté automatiquement ; sinon, renseigner `upload_port` dans `platformio.ini`.
+Le port de l'adaptateur USB-série est fixé à COM6 par `upload_port` dans `platformio.ini`. Sur un autre PC, le trouver avec `pio device list`.
 
 ### Avec l'IDE Arduino
 
